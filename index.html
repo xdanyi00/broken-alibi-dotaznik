@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Broken Alibi: testovací verze a dotazník</title>
+<meta name="description" content="Testovací verze detektivní hry Broken Alibi pro Android a Windows a krátký dotazník pro testery.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#101C23">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Broken Alibi: Noční směna">
+<meta property="og:description" content="Vyřeš případ a řekni nám, jak se ti hrálo. Testovací verze pro Android a Windows.">
+<meta property="og:image" content="https://xdanyi00.github.io/broken-alibi-dotaznik/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://xdanyi00.github.io/broken-alibi-dotaznik/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231E3440'/%3E%3Cpath d='M7 9h8l2 3h8v12H7z' fill='%23FAFBFB'/%3E%3Cpath d='m18 12-3 5 3 2-3 5' fill='none' stroke='%23B23A2B' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Source Serif 4";font-weight:400;font-display:swap;src:url(fonts/source-serif-4-latin-ext-400-normal.woff2);unicode-range:U+0100-02FF}
+@font-face{font-family:"Source Serif 4";font-weight:400;font-display:swap;src:url(fonts/source-serif-4-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2191,U+2713}
+@font-face{font-family:"Source Serif 4";font-weight:600;font-display:swap;src:url(fonts/source-serif-4-latin-ext-600-normal.woff2);unicode-range:U+0100-02FF}
+@font-face{font-family:"Source Serif 4";font-weight:600;font-display:swap;src:url(fonts/source-serif-4-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+:root{--night:#101c23;--petrol:#1e3440;--paper:#f7f7f3;--ink:#1b2126;--soft:#4b585f;--line:#c9ccc6;--card:#c8ba98;--red:#a52a14;--police:#2f5d78;--light:#e6ebec;--shadow:3px 4px 3px rgb(4 10 14/.45),8px 12px 22px rgb(4 10 14/.5)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--light);font:400 18px/1.55 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0;font-weight:600}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+.wrap{max-width:960px;margin:auto;padding:0 max(4vw,16px)}
+.hero img{display:block;width:100%;height:clamp(220px,46vw,520px);object-fit:cover;object-position:50% 40%}
+.intro{padding:28px 0 8px;display:grid;gap:14px}
+.intro h1{font-size:clamp(30px,5vw,46px)}
+.intro p{max-width:62ch}
+.warn{border-left:4px solid var(--card);padding-left:14px}
+.gets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin:22px 0}
+.sheet,.q,.step{background:var(--paper);color:var(--ink);box-shadow:var(--shadow);border-radius:2px}
+.sheet{padding:20px 22px}
+.sheet h2{font-size:24px;margin-bottom:12px}
+.sheet a,.step a:not(.btn){color:var(--police)}
+.sheet ol{margin:14px 0 0;padding-left:22px}
+.sheet li{margin:5px 0}
+.note{color:var(--soft);font-size:16px;margin-top:10px}
+.btn{min-height:48px;padding:8px 22px;border-radius:4px;border:1px solid #8d948f;background:#fff;color:var(--ink);font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.pri,.sheet a.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.btn[disabled]{opacity:.6;cursor:default}
+.btn.link{background:none;border:0;padding:0 4px;color:var(--light);text-decoration:underline;font-weight:400}
+:focus-visible{outline:3px solid var(--card);outline-offset:3px}
+.sheet :focus-visible,.q :focus-visible,.step :focus-visible{outline-color:var(--police)}
+main{padding-bottom:64px}
+.gate{margin:8px 0 28px;background:var(--card)}
+.gate p{margin-bottom:16px;max-width:60ch}
+.bar{position:sticky;top:0;z-index:2;background:var(--night);padding:12px 0;display:flex;gap:14px;align-items:center;font-size:16px}
+.prog{flex:1;height:8px;border-radius:99px;background:#33474f;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--card)}
+section.sec{margin:22px 0 32px}
+section.sec>h2{font-size:28px;margin:0 0 6px}
+.sh{margin:0 0 12px;color:#c0cacd}
+.q{padding:18px 20px;margin:14px 0;border-left:6px solid transparent}
+.q.miss{border-left-color:var(--red)}
+.q.miss::after{content:"Tady chybí odpověď.";display:block;color:var(--red);font-weight:600;margin-top:10px}
+.q>label,.q>.lab{display:block;font-weight:600;font-size:19px}
+.req{color:var(--red)}
+.q .h{color:var(--soft);font-size:16px;margin-top:2px}
+.q .ctl{margin-top:12px}
+input[type=text],textarea{width:100%;background:#fff;border:1px solid #8d948f;border-radius:3px;padding:10px 12px}
+textarea{min-height:104px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt span{display:flex;align-items:center;min-height:46px;padding:8px 14px;border-radius:3px;border:1px solid #8d948f;background:#fff;user-select:none}
+.opt input:checked+span{background:var(--petrol);border-color:var(--petrol);color:#fff}
+.opts .opt input:checked+span::before{content:"✓";margin-right:8px}
+.opt input:focus-visible+span{outline:3px solid var(--police);outline-offset:2px}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:440px}
+.scale .opt span{justify-content:center;font-weight:600}
+.ends{display:flex;justify-content:space-between;gap:12px;max-width:440px;color:var(--soft);font-size:16px;line-height:1.3;margin-top:6px}
+.ends em{font-style:normal}
+.ends em:last-child{text-align:right}
+.na{margin-top:12px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.msg{padding:12px 16px;margin-top:16px;display:none;background:var(--paper);color:var(--ink);border-left:6px solid var(--police)}
+.msg.on{display:block}
+.msg.bad{border-left-color:var(--red)}
+pre{white-space:pre-wrap;background:#fff;border:1px solid var(--line);padding:12px;max-height:280px;overflow:auto;font:16px/1.5 "Source Serif 4",Georgia,serif;margin:14px 0 0}
+[hidden]{display:none!important}
+#done{max-width:760px;margin:auto;padding-top:32px}
+#done>h2{font-size:clamp(28px,4vw,38px);margin-bottom:8px}
+#done>h2:focus{outline:none}
+.steps{display:grid;gap:16px;margin:20px 0}
+.step{padding:18px 20px}
+.step h3{font-size:21px;margin-bottom:6px}
+.addr{font-weight:600;overflow-wrap:anywhere}
+.foot{margin-top:36px;font-size:16px;color:#c0cacd}
+</style>
+</head>
+<body>
+<div id="top">
+  <div class="hero"><img src="hero.jpg" width="1366" height="768" alt="Úvodní obrazovka hry: spis případu Broken Alibi, Noční směna, na stole vyšetřovatele"></div>
+  <header class="wrap">
+    <div class="intro">
+      <h1>Vyřeš případ a řekni mi, jak se ti hrálo</h1>
+      <p>Broken Alibi je detektivní hra. Majitele lisovny našli mrtvého v kanceláři a ty máš spis. Přijď na to, kdo lže, a dokaž to.</p>
+      <p>Hraje jeden hráč, doporučeno od 15 let. Hra běží bez internetu a sama nic neodesílá.</p>
+      <p class="warn">Prosím, nehledej řešení jinde a neprozrazuj ho ostatním. Když se zasekneš, použij nápovědu ve hře. I to je pro mě důležitá informace.</p>
+    </div>
+    <div class="gets">
+      <div class="sheet">
+        <h2>Android</h2>
+        <a class="btn pri" id="getAndroid" href="#">Stáhnout pro Android</a>
+        <ol>
+          <li>Stáhni soubor a otevři ho.</li>
+          <li>Když se telefon zeptá, povol instalaci z tohoto zdroje.</li>
+          <li>Klepni na Nainstalovat a hru otevři.</li>
+        </ol>
+        <p class="note">Telefon může varovat, že aplikaci nezná. Není totiž z obchodu Google Play. Potřebuješ Android 8 nebo novější.</p>
+      </div>
+      <div class="sheet">
+        <h2>Windows</h2>
+        <a class="btn pri" id="getWindows" href="#">Stáhnout pro Windows</a>
+        <ol>
+          <li>Stáhni soubor a spusť ho dvojklikem. Nic se neinstaluje.</li>
+          <li>Když se ukáže modré okno „Systém Windows ochránil váš počítač“, klikni na Další informace.</li>
+          <li>Potom klikni na Přesto spustit.</li>
+        </ol>
+        <p class="note">Varování se ukazuje, protože program zatím nemá placený podpis. Potřebuješ Windows 10 nebo 11.</p>
+      </div>
+    </div>
+    <p class="note" style="color:#c0cacd;margin-bottom:20px">Verze pro iPhone zatím není.</p>
+  </header>
+</div>
+
+<main class="wrap">
+  <div class="sheet gate" id="gate">
+    <h2>Máš dohráno?</h2>
+    <p>Otázky prozrazují, co se ve hře děje, proto je otevři až po hraní. Vyplň je, i když případ nedohraješ. Právě to mi pomůže nejvíc.</p>
+    <button type="button" class="btn pri" id="openForm">Vyplnit dotazník</button>
+  </div>
+
+  <form id="form" novalidate hidden>
+    <div class="bar"><span>Vyplněno <span id="progTxt">0</span> z <span id="progAll">0</span></span><div class="prog" aria-hidden="true"><i id="progBar"></i></div></div>
+    <p>Otázky s hvězdičkou jsou povinné. Rozepsané odpovědi zůstávají jen v tomto prohlížeči, můžeš odejít a vrátit se.</p>
+    <div id="qs"></div>
+    <div class="actions"><button type="submit" class="btn pri" id="make">Hotovo, vytvořit PDF</button></div>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+  </form>
+
+  <section id="done" hidden aria-labelledby="doneTitle">
+    <h2 id="doneTitle" tabindex="-1">Ještě to pošli</h2>
+    <p>Samo se nic neodešle. Pošli mi prosím PDF s odpověďmi a záznam z hraní.</p>
+    <div class="steps">
+      <div class="step">
+        <h3>1. Záznam z hraní</h3>
+        <p>Ve hře zvol <b>Uložit záznam</b>. Vznikne malý soubor o tom, co se kdy otevřelo a zkoušelo. Jména v něm nejsou. Telefon nabídne, komu ho poslat. Počítač otevře složku, ve které soubor je.</p>
+      </div>
+      <div class="step">
+        <h3>2. PDF s odpověďmi</h3>
+        <p>Pošli ho i se záznamem na <span class="addr">info@automatizacedanyi.com</span> nebo přes WhatsApp tomu, kdo ti hru dal.</p>
+        <div class="actions">
+          <button type="button" class="btn pri" id="share" hidden>Sdílet PDF</button>
+          <button type="button" class="btn" id="download">Stáhnout PDF</button>
+          <a class="btn" id="mail" href="mailto:info@automatizacedanyi.com">Otevřít e-mail</a>
+          <button type="button" class="btn" id="copyAddr">Zkopírovat adresu</button>
+        </div>
+      </div>
+      <div class="step">
+        <h3>Když to nejde</h3>
+        <p>Zkopíruj odpovědi jako text a vlož je do e-mailu nebo zprávy.</p>
+        <div class="actions"><button type="button" class="btn" id="copyText">Zkopírovat odpovědi</button></div>
+        <pre id="plain" tabindex="0" hidden></pre>
+      </div>
+    </div>
+    <div class="msg" id="doneMsg" role="status" aria-live="polite"></div>
+    <div class="actions">
+      <button type="button" class="btn" id="back">Upravit odpovědi</button>
+      <button type="button" class="btn link" id="wipe">Smazat odpovědi z tohoto prohlížeče</button>
+    </div>
+  </section>
+
+  <p class="foot">Broken Alibi, Ivo Danyi. Děkuji, že pomáháš hru vylepšit.</p>
+</main>
+
+<script>
+{
+const ADDR='info@automatizacedanyi.com';
+const SUBJECT='Dotazník Broken Alibi';
+const DRAFT='broken-alibi-dotaznik:v1';
+// Version of the test build; the files are attachments of the GitHub release with this tag.
+const VERSION='0.1.0-test';
+const FILES=`https://github.com/xdanyi00/broken-alibi-dotaznik/releases/download/v${VERSION}/BrokenAlibi-${VERSION}`;
+const CHAPTERS=['1. kapitola','2. kapitola','3. kapitola','4. kapitola'];
+const Q=[
+ {s:'O tobě'},
+ {id:'name',t:'text',q:'Jméno nebo přezdívka',h:'Nepovinné. Hodí se, když se budu chtít doptat.'},
+ {id:'device',t:'many',req:1,q:'Na čem se hrálo?',o:['Telefon','Tablet','Počítač s Windows']},
+ {id:'players',t:'one',q:'Kolik lidí případ řešilo?',o:['Jen já','Dva','Tři a víc']},
+ {id:'experience',t:'one',q:'Hraješ detektivní nebo únikové hry?',o:['Ne','Občas','Často']},
+ {id:'factory',t:'one',req:1,q:'Máš zkušenost s prací ve výrobě?',h:'Případ se odehrává v lisovně. Chci vědět, jestli mu rozumí i ostatní.',o:['Ano','Ne']},
+ {s:'Jak hra probíhala'},
+ {id:'reached',t:'one',req:1,q:'Kde hra skončila?',o:[...CHAPTERS,'Závěrečné obvinění','Případ je uzavřený']},
+ {id:'time',t:'one',req:1,q:'Jak dlouho to celkem trvalo?',h:'Stačí odhad, bez přestávek.',o:['Do 1 hodiny','1 až 2 hodiny','2 až 3 hodiny','3 až 4 hodiny','Déle']},
+ {id:'sessions',t:'one',q:'Na kolikrát?',o:['Najednou','Na 2 až 3krát','Na víckrát']},
+ {id:'stopped',t:'area',q:'Pokud případ není dohraný, proč?'},
+ {s:'Řešení případu'},
+ {id:'story',t:'area',req:1,q:'Kdo to udělal, jak a proč?',h:'Vlastními slovy. Když nevíš, napiš, co si myslíš.'},
+ {id:'proof',t:'area',q:'Kterými důkazy bys to dokázal(a)?'},
+ {id:'firstWho',t:'one',req:1,q:'Kdo byl ve hře obviněný jako první?',o:['Tomáš Beran','Karel Dušek','Lenka Horáková','Dana Hůlková','Petr Šíma','Jana Vaňková','Oldřich Zelenka','K obvinění nedošlo']},
+ {id:'when',t:'one',req:1,q:'Kdy ti byl skutečný pachatel poprvé podezřelý?',o:['Hned na začátku','V 1. kapitole','Ve 2. kapitole','Ve 3. kapitole','Ve 4. kapitole','Až při obvinění','Nevím, kdo to je']},
+ {id:'whenWhy',t:'area',q:'Co tě na něj přivedlo?'},
+ {s:'Kde to drhlo'},
+ {id:'stuck',t:'many',req:1,q:'Kde ses zasekl(a)?',h:'Můžeš vybrat víc možností.',o:['Mobil oběti','Proužky ze skartovačky','Počítač oběti','Laboratoř','Lístek s kódy','Hledání rozporů','Odpovědi na otázky kapitol','Závěrečné obvinění','Nikde']},
+ {id:'stuckWhy',t:'area',q:'Co tě zdrželo?',h:'Co nebylo jasné, co nešlo ovládat, co chybělo.'},
+ {id:'difficulty',t:'scale',req:1,q:'Jak těžký byl případ?',lo:'Moc lehký',mid:'Akorát',hi:'Moc těžký'},
+ {id:'hints',t:'scale',na:'Bez nápověd',q:'Pomohly nápovědy ve hře?',lo:'Vůbec',hi:'Hodně'},
+ {id:'press',t:'scale',na:'Neviděl(a) jsem ho',req:1,q:'Bylo jasné, co říká Záznam lisu 3?',lo:'Vůbec',hi:'Úplně'},
+ {id:'texts',t:'area',q:'Které texty nebyly jasné?',h:'Napiš název dokumentu a co v něm bylo nejasné.'},
+ {id:'logic',t:'area',q:'Nesedí v případu něco?',h:'Čas, jméno, důkaz nebo chování postavy, které nedává smysl.'},
+ {s:'Hodnocení',h:'1 je nejhorší, 5 nejlepší.'},
+ {id:'fun',t:'scale',req:1,q:'Jak tě hra bavila?',lo:'Vůbec',hi:'Moc'},
+ {id:'control',t:'scale',req:1,q:'Jak se hra ovládala?',lo:'Trápení',hi:'Snadno'},
+ {id:'reading',t:'scale',req:1,q:'Jak se četly dokumenty?',lo:'Špatně',hi:'Dobře'},
+ {id:'look',t:'scale',q:'Jak hra vypadala?',lo:'Nelíbila se mi',hi:'Líbila se mi'},
+ {id:'music',t:'scale',na:'Bez hudby',q:'Jaká byla hudba?',lo:'Rušila',hi:'Pomáhala'},
+ {id:'recommend',t:'scale',req:1,q:'Doporučíš hru dál?',lo:'Určitě ne',hi:'Určitě ano'},
+ {s:'Tvůj názor'},
+ {id:'liked',t:'area',q:'Co se ti nejvíc líbilo?'},
+ {id:'change',t:'area',q:'Co bys změnil(a)?'},
+ {id:'bugs',t:'area',q:'Pokazilo se ve hře něco?',h:'Co se stalo a co se zrovna dělalo. Připiš i typ telefonu nebo počítače.'},
+ {id:'next',t:'one',q:'Chceš další případ?',o:['Ano','Možná','Ne']},
+];
+const QS=Q.filter(q=>q.id);
+const SCALE=['1','2','3','4','5'];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- form ---------- */
+const optHtml=(id,type,vals,labels,idFor)=>vals.map((v,i)=>`<label class="opt"><input type="${type}" name="${id}" id="${idFor?idFor(i):id+'-'+i}" value="${esc(v)}"><span>${esc(labels?labels[i]:v)}</span></label>`).join('');
+const qHtml=q=>{
+  const req=q.req?' <span class="req" aria-label="povinné">*</span>':'';
+  const hint=q.h?`<p class="h">${esc(q.h)}</p>`:'';
+  if(q.t==='text')return `<div class="q" data-q="${q.id}"><label for="${q.id}">${esc(q.q)}${req}</label>${hint}<div class="ctl"><input type="text" id="${q.id}" maxlength="80" autocomplete="name"></div></div>`;
+  if(q.t==='area')return `<div class="q" data-q="${q.id}"><label for="${q.id}">${esc(q.q)}${req}</label>${hint}<div class="ctl"><textarea id="${q.id}" maxlength="3000"></textarea></div></div>`;
+  const head=`<div class="lab">${esc(q.q)}${req}</div>${hint}`;
+  if(q.t==='one')return `<div class="q" data-q="${q.id}" role="radiogroup" aria-label="${esc(q.q)}">${head}<div class="ctl opts">${optHtml(q.id,'radio',q.o)}</div></div>`;
+  if(q.t==='many')return `<div class="q many" data-q="${q.id}" role="group" aria-label="${esc(q.q)}">${head}<div class="ctl opts">${optHtml(q.id,'checkbox',q.o)}</div></div>`;
+  return `<div class="q" data-q="${q.id}" role="radiogroup" aria-label="${esc(q.q)}">${head}<div class="ctl"><div class="scale">${optHtml(q.id,'radio',SCALE)}</div><div class="ends"><em>1: ${esc(q.lo)}</em>${q.mid?`<em>3: ${esc(q.mid)}</em>`:''}<em>5: ${esc(q.hi)}</em></div>${q.na?`<div class="opts na">${optHtml(q.id,'radio',['na'],[q.na],()=>q.id+'-na')}</div>`:''}</div></div>`;
+};
+{
+  let out='';
+  for(const q of Q){
+    if(q.s){out+=(out?'</section>':'')+`<section class="sec"><h2>${esc(q.s)}</h2>${q.h?`<p class="sh">${esc(q.h)}</p>`:''}`}
+    else out+=qHtml(q);
+  }
+  $('qs').innerHTML=out+'</section>';
+}
+
+const val=q=>{
+  if(q.t==='text'||q.t==='area')return $(q.id).value.trim();
+  if(q.t==='many')return [...document.querySelectorAll(`input[name="${q.id}"]:checked`)].map(e=>e.value);
+  return document.querySelector(`input[name="${q.id}"]:checked`)?.value??'';
+};
+const filled=q=>{const v=val(q);return Array.isArray(v)?v.length>0:v!==''};
+const collect=()=>Object.fromEntries(QS.map(q=>[q.id,val(q)]));
+const fill=data=>{
+  for(const q of QS){
+    const v=data?.[q.id];
+    if(q.t==='text'||q.t==='area'){$(q.id).value=typeof v==='string'?v:'';continue}
+    const list=Array.isArray(v)?v.map(String):[String(v??'')];
+    document.querySelectorAll(`input[name="${q.id}"]`).forEach(e=>{e.checked=list.includes(e.value)});
+  }
+};
+const progress=()=>{const n=QS.filter(filled).length;$('progTxt').textContent=n;$('progAll').textContent=QS.length;$('progBar').style.width=Math.round(n/QS.length*100)+'%'};
+const saveDraft=()=>{try{localStorage.setItem(DRAFT,JSON.stringify(collect()))}catch{}};
+try{const d=JSON.parse(localStorage.getItem(DRAFT)||'null');if(d&&typeof d==='object')fill(d)}catch{}
+progress();
+
+/* ---------- text and PDF ---------- */
+const label=(q,v)=>{
+  if(q.t==='scale')return v==='na'?q.na:v?`${v} z 5`:'';
+  return Array.isArray(v)?v.join(', '):v;
+};
+const today=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return {iso:`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`,cz:`${d.getDate()}. ${d.getMonth()+1}. ${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`}};
+const asText=d=>{
+  const out=[`${SUBJECT} (${today().cz}, verze hry ${VERSION})`];
+  for(const q of Q){
+    if(q.s){out.push('',`== ${q.s} ==`);continue}
+    const t=label(q,d[q.id]);
+    if(t)out.push(q.t==='area'?`${q.q}:\n${t}`:`${q.q}: ${t}`);
+  }
+  return out.join('\n');
+};
+const fileName=d=>{
+  const slug=String(d.name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30);
+  return `dotaznik-broken-alibi${slug?'-'+slug:''}-${today().iso}.pdf`;
+};
+
+const loadScript=src=>new Promise((ok,fail)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=fail;document.head.append(s)});
+let lib=null;
+const pdfLib=()=>lib??=loadScript('vendor/pdfmake.min.js').then(()=>loadScript('vendor/vfs_fonts.js')).then(()=>window.pdfMake);
+
+const pdfDoc=d=>{
+  const content=[
+    {text:'Broken Alibi: Noční směna',style:'kicker'},
+    {text:'Dotazník k testovací verzi',style:'h1'},
+    {text:`Vyplněno ${today().cz}, verze hry ${VERSION}${d.name?', '+d.name:''}`,style:'meta'},
+  ];
+  let rows=null;
+  const flush=()=>{if(rows)content.push({table:{widths:['42%','*'],body:rows},layout:{hLineWidth:(i,n)=>i===0||i===n.table.body.length?0:.6,vLineWidth:()=>0,hLineColor:'#DADDE1',paddingTop:()=>6,paddingBottom:()=>6,paddingLeft:()=>0,paddingRight:()=>8}})};
+  for(const q of Q){
+    if(q.s){flush();rows=[];content.push({text:q.s,style:'h2'});continue}
+    const t=label(q,d[q.id]);
+    rows.push([{text:q.q,style:'q'},t?{text:t}:{text:'bez odpovědi',color:'#6B737A'}]);
+  }
+  flush();
+  return {
+    pageSize:'A4',pageMargins:[48,48,48,56],
+    info:{title:SUBJECT,author:d.name||'tester',subject:'Zpětná vazba k testovací verzi Broken Alibi',keywords:JSON.stringify({version:VERSION,...d})},
+    footer:(cur,total)=>({text:`Broken Alibi, dotazník, strana ${cur} z ${total}`,alignment:'center',fontSize:8,color:'#8A9199',margin:[0,24,0,0]}),
+    content,
+    styles:{
+      kicker:{fontSize:10,bold:true,color:'#A52A14'},
+      h1:{fontSize:22,bold:true,color:'#14161A',margin:[0,2,0,4]},
+      meta:{fontSize:10,color:'#5B636B',margin:[0,0,0,6]},
+      h2:{fontSize:13,bold:true,color:'#A52A14',margin:[0,16,0,4]},
+      q:{color:'#4A525A'},
+    },
+    defaultStyle:{fontSize:10.5,lineHeight:1.2,color:'#14161A'},
+  };
+};
+
+/* ---------- messages ---------- */
+const msg=(id,kind,html)=>{const m=$(id);m.className='msg on '+kind;m.innerHTML=html};
+const copy=async text=>{
+  try{await navigator.clipboard.writeText(text);return true}catch{}
+  try{const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();return ok}catch{return false}
+};
+const flash=(btn,text)=>{const was=btn.dataset.label||btn.textContent;btn.dataset.label=was;btn.textContent=text;setTimeout(()=>{btn.textContent=was},2000)};
+
+/* ---------- flow ---------- */
+let blob=null,name='',data=null;
+const show=done=>{
+  $('form').hidden=done;$('top').hidden=done;$('gate').hidden=true;$('done').hidden=!done;
+  if(done){scrollTo(0,0);$('doneTitle').focus({preventScroll:true})}
+  else $('form').scrollIntoView();
+};
+
+$('form').addEventListener('input',e=>{progress();saveDraft();e.target.closest('.q')?.classList.remove('miss');pdfLib().catch(()=>{lib=null})},{passive:true});
+$('form').addEventListener('change',()=>{progress();saveDraft()});
+
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  document.querySelectorAll('.q.miss').forEach(x=>x.classList.remove('miss'));
+  const missing=QS.filter(q=>q.req&&!filled(q));
+  if(missing.length){
+    for(const q of missing)document.querySelector(`[data-q="${q.id}"]`).classList.add('miss');
+    document.querySelector(`[data-q="${missing[0].id}"]`).scrollIntoView({block:'center'});
+    msg('msg','bad',`Chybí ještě ${missing.length===1?'jedna povinná otázka':missing.length<5?missing.length+' povinné otázky':missing.length+' povinných otázek'}.`);
+    return;
+  }
+  $('msg').className='msg';
+  data=collect();saveDraft();
+  const text=asText(data);
+  $('plain').textContent=text;
+  const body=text.length>1700?text.slice(0,1700)+'\n…\n(celé odpovědi jsou v přiloženém PDF)':text;
+  $('mail').href=`mailto:${ADDR}?subject=${encodeURIComponent(SUBJECT+(data.name?', '+data.name:''))}&body=${encodeURIComponent('Dobrý den,\nposílám vyplněný dotazník a záznam z hraní (v příloze).\n\n'+body)}`;
+  const btn=$('make');btn.disabled=true;btn.textContent='Vytvářím PDF…';
+  blob=null;name=fileName(data);
+  try{
+    const pdfMake=await pdfLib();
+    blob=await pdfMake.createPdf(pdfDoc(data)).getBlob();
+  }catch{lib=null}
+  btn.disabled=false;btn.textContent='Hotovo, vytvořit PDF';
+  const file=blob&&new File([blob],name,{type:'application/pdf'});
+  const canShare=!!(file&&navigator.canShare?.({files:[file]}));
+  $('share').hidden=!canShare;
+  $('download').hidden=!blob;
+  $('doneMsg').className='msg';
+  if(!blob){
+    $('plain').hidden=false;
+    msg('doneMsg','bad','PDF se nepodařilo vytvořit. Zkontroluj připojení, nebo pošli odpovědi jako text.');
+  }
+  show(true);
+});
+
+$('share').addEventListener('click',async()=>{
+  if(!blob)return;
+  const file=new File([blob],name,{type:'application/pdf'});
+  try{
+    await navigator.share({files:[file],title:SUBJECT,text:`${SUBJECT}, posílám na ${ADDR}`});
+    msg('doneMsg','info','Děkuji! Nezapomeň poslat i záznam z hraní.');
+  }catch(err){
+    if(err?.name!=='AbortError')msg('doneMsg','bad','Sdílení tady nejde. Stáhni PDF a pošli ho e-mailem.');
+  }
+});
+$('download').addEventListener('click',()=>{
+  if(!blob)return;
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+  msg('doneMsg','info',`PDF se stáhlo jako <b>${esc(name)}</b>. Najdeš ho ve stažených souborech. Teď otevři e-mail a přilož ho.`);
+});
+$('copyText').addEventListener('click',async()=>{
+  const ok=await copy($('plain').textContent);
+  $('plain').hidden=false;
+  flash($('copyText'),ok?'Zkopírováno ✓':'Označ text níže a zkopíruj ho');
+});
+$('copyAddr').addEventListener('click',async()=>{flash($('copyAddr'),await copy(ADDR)?'Zkopírováno ✓':'Nepovedlo se')});
+$('back').addEventListener('click',()=>show(false));
+let wipeArmed=false;
+$('wipe').addEventListener('click',()=>{
+  if(!wipeArmed){wipeArmed=true;$('wipe').textContent='Opravdu smazat? Klikni znovu.';setTimeout(()=>{wipeArmed=false;$('wipe').textContent='Smazat odpovědi z tohoto prohlížeče'},4000);return}
+  try{localStorage.removeItem(DRAFT)}catch{}
+  $('form').reset();fill({});progress();blob=null;wipeArmed=false;
+  $('wipe').textContent='Smazat odpovědi z tohoto prohlížeče';
+  show(false);
+  msg('msg','info','Odpovědi jsou z tohoto prohlížeče smazané.');
+});
+
+/* ---------- download links, questions hidden until the game is over ---------- */
+$('getAndroid').href=FILES+'.apk';
+$('getWindows').href=FILES+'.exe';
+$('openForm').addEventListener('click',()=>show(false));
+if(QS.some(filled)){$('gate').hidden=true;$('form').hidden=false}
+}
+</script>
+</body>
+</html>
