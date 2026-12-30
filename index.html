@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Broken Alibi: testovací verze a dotazník</title>
-<meta name="description" content="Testovací verze detektivní hry Broken Alibi pro Android a Windows a krátký dotazník pro testery.">
+<meta name="description" content="Testovací verze detektivní hry Broken Alibi pro Android, iPhone a Windows a krátký dotazník pro testery.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#101C23">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Broken Alibi: Noční směna">
-<meta property="og:description" content="Vyřeš případ a řekni nám, jak se ti hrálo. Testovací verze pro Android a Windows.">
+<meta property="og:description" content="Vyřeš případ a řekni nám, jak se ti hrálo. Testovací verze pro Android, iPhone a Windows.">
 <meta property="og:image" content="https://xdanyi00.github.io/broken-alibi-dotaznik/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -35,13 +35,14 @@ button,input,textarea{font:inherit;color:inherit}
 .intro p{max-width:62ch}
 .warn{border-left:4px solid var(--card);padding-left:14px}
 .closed{margin:14px 0 28px;max-width:62ch}
-.gets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin:22px 0}
+.gets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px;margin:22px 0}
 .sheet,.q,.step{background:var(--paper);color:var(--ink);box-shadow:var(--shadow);border-radius:2px}
 .sheet{padding:20px 22px}
 .sheet h2{font-size:24px;margin-bottom:12px}
 .sheet a,.step a:not(.btn){color:var(--police)}
 .sheet ol{margin:14px 0 0;padding-left:22px}
 .sheet li{margin:5px 0}
+.gets .btn{padding:8px 12px}
 .note{color:var(--soft);font-size:16px;margin-top:10px}
 .btn{min-height:48px;padding:8px 22px;border-radius:4px;border:1px solid #8d948f;background:#fff;color:var(--ink);font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn.pri,.sheet a.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
@@ -120,6 +121,16 @@ pre{white-space:pre-wrap;background:#fff;border:1px solid var(--line);padding:12
         <p class="note">Telefon může varovat, že aplikaci nezná. Není totiž z obchodu Google Play. Potřebuješ Android 8 nebo novější.</p>
       </div>
       <div class="sheet">
+        <h2>iPhone a iPad</h2>
+        <a class="btn pri" href="hra/">Otevřít pro iPhone</a>
+        <ol>
+          <li>Klepni na tlačítko výš. Musí to být v prohlížeči Safari.</li>
+          <li>Klepni na Sdílet (čtvereček se šipkou nahoru) a zvol Přidat na plochu.</li>
+          <li>Zavři Safari a hraj z ikony Broken Alibi na ploše.</li>
+        </ol>
+        <p class="note">Hra není z App Storu, proto se přidává takhle. Poprvé ji nech otevřenou, než ohlásí, že je stažená. Hudba nehraje, když má telefon vypnuté zvonění. Potřebuješ iOS 16.4 nebo novější.</p>
+      </div>
+      <div class="sheet">
         <h2>Windows</h2>
         <a class="btn pri" id="getWindows" href="#">Stáhnout pro Windows</a>
         <ol>
@@ -130,7 +141,6 @@ pre{white-space:pre-wrap;background:#fff;border:1px solid var(--line);padding:12
         <p class="note">Varování se ukazuje, protože program zatím nemá placený podpis. Potřebuješ Windows 10 nebo 11.</p>
       </div>
     </div>
-    <p class="note testers" style="color:#c0cacd;margin-bottom:20px" hidden>Verze pro iPhone zatím není.</p>
   </header>
 </div>
 
@@ -196,7 +206,7 @@ const CHAPTERS=['1. kapitola','2. kapitola','3. kapitola','4. kapitola'];
 const Q=[
  {s:'O tobě'},
  {id:'name',t:'text',q:'Jméno nebo přezdívka',h:'Nepovinné. Hodí se, když se budu chtít doptat.'},
- {id:'device',t:'many',req:1,q:'Na čem se hrálo?',o:['Telefon','Tablet','Počítač s Windows']},
+ {id:'device',t:'many',req:1,q:'Na čem se hrálo?',o:['Telefon s Androidem','iPhone','Tablet','Počítač s Windows']},
  {id:'players',t:'one',q:'Kolik lidí případ řešilo?',o:['Jen já','Dva','Tři a víc']},
  {id:'experience',t:'one',q:'Hraješ detektivní nebo únikové hry?',o:['Ne','Občas','Často']},
  {id:'factory',t:'one',req:1,q:'Máš zkušenost s prací ve výrobě?',h:'Případ se odehrává v lisovně. Chci vědět, jestli mu rozumí i ostatní.',o:['Ano','Ne']},
