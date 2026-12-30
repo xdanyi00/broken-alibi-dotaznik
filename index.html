@@ -34,6 +34,7 @@ button,input,textarea{font:inherit;color:inherit}
 .intro h1{font-size:clamp(30px,5vw,46px)}
 .intro p{max-width:62ch}
 .warn{border-left:4px solid var(--card);padding-left:14px}
+.closed{margin:14px 0 28px;max-width:62ch}
 .gets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin:22px 0}
 .sheet,.q,.step{background:var(--paper);color:var(--ink);box-shadow:var(--shadow);border-radius:2px}
 .sheet{padding:20px 22px}
@@ -106,7 +107,8 @@ pre{white-space:pre-wrap;background:#fff;border:1px solid var(--line);padding:12
       <p>Hraje jeden hráč, doporučeno od 15 let. Hra běží bez internetu a sama nic neodesílá.</p>
       <p class="warn">Prosím, nehledej řešení jinde a neprozrazuj ho ostatním. Když se zasekneš, použij nápovědu ve hře. I to je pro mě důležitá informace.</p>
     </div>
-    <div class="gets">
+    <p class="warn closed" id="closed">Hru teď zkouší jen malá skupina. Ke stažení tu bude znovu, až bude hotová verze s videi.</p>
+    <div class="gets testers" hidden>
       <div class="sheet">
         <h2>Android</h2>
         <a class="btn pri" id="getAndroid" href="#">Stáhnout pro Android</a>
@@ -128,7 +130,7 @@ pre{white-space:pre-wrap;background:#fff;border:1px solid var(--line);padding:12
         <p class="note">Varování se ukazuje, protože program zatím nemá placený podpis. Potřebuješ Windows 10 nebo 11.</p>
       </div>
     </div>
-    <p class="note" style="color:#c0cacd;margin-bottom:20px">Verze pro iPhone zatím není.</p>
+    <p class="note testers" style="color:#c0cacd;margin-bottom:20px" hidden>Verze pro iPhone zatím není.</p>
   </header>
 </div>
 
@@ -419,6 +421,14 @@ $('wipe').addEventListener('click',()=>{
 });
 
 /* ---------- download links, questions hidden until the game is over ---------- */
+// Downloads show only with #tester in the address. This hides them, it does not protect them.
+const showDownloads=()=>{
+  const tester=location.hash==='#tester';
+  document.querySelectorAll('.testers').forEach(e=>{e.hidden=!tester});
+  $('closed').hidden=tester;
+};
+addEventListener('hashchange',showDownloads);
+showDownloads();
 $('getAndroid').href=FILES+'.apk';
 $('getWindows').href=FILES+'.exe';
 $('openForm').addEventListener('click',()=>show(false));

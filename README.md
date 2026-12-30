@@ -3,6 +3,7 @@
 Stránka se stažením testovací verze a dotazníkem. Stejný princip jako `pod-napetim-dotaznik`.
 
 - **Hra ke stažení** patří do GitHub Releases jako příloha, ne do Gitu: `BrokenAlibi-<verze>.apk` a `BrokenAlibi-<verze>.exe`. Verzi mění konstanta `VERSION` v `index.html`, značka vydání je `v<verze>`.
+- **Stažení je dočasně skryté**, ukáže se jen na adrese s `#tester` na konci. Odkaz dostane malá skupina testerů. Pro velkou betu se skrytí zase odstraní.
 - **Stránka nic neodesílá.** V prohlížeči testera vznikne PDF a tester ho pošle na info@automatizacedanyi.com.
 - Rozepsané odpovědi jsou jen v `localStorage` prohlížeče testera.
 - PDF má odpovědi i jako JSON v metadatech Keywords, aby šly později sečíst.
